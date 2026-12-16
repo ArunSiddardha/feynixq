@@ -1,0 +1,10 @@
+[project]
+name = "feynixq"
+version = "0.0.1"
+description = "State-vector simulation of qubits on Apple GPUs. Early work in progress."
+requires-python = ">=3.11"
+dependencies = ["mlx", "numpy"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
