@@ -1,0 +1,15 @@
+{
+ "distance": 5,
+ "p": 0.01,
+ "shots": 1000000,
+ "patterns": 2000,
+ "rows": [
+  {
+   "rounds": 8,
+   "repeated": 0.007834,
+   "repeated_err": 0.00010541241809646751,
+   "random": 0.007989,
+   "random_err": 4.451172845161149e-05
+  }
+ ]
+}

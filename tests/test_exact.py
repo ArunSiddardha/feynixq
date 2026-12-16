@@ -7,6 +7,7 @@ import pytest
 
 from feynixq import exact
 from feynixq import surface as sf
+from feynixq.sim import _apply_1q, _rotation
 
 
 def close(a, b, shots):
@@ -85,3 +86,53 @@ def test_distance_3_statistics_match_the_state_vector_run(p, rounds):
 def test_bad_distance_is_rejected():
     with pytest.raises(ValueError):
         exact.Code(4)
+
+
+def _odd(n, qubits):
+    """1.0 where the given bits of the state index have odd parity."""
+    idx, out = mx.arange(1 << n, dtype=mx.uint32), mx.zeros(1 << n, dtype=mx.uint32)
+    for q in qubits:
+        out = out ^ ((idx >> q) & 1)
+    return out.astype(mx.float32)
+
+
+def _norm2(v):
+    return float(mx.sum(mx.square(mx.abs(v))))
+
+
+@pytest.mark.parametrize("seed", range(4))
+def test_distance_5_matches_a_full_25_qubit_state(seed):
+    """Follow three rounds on all 2**25 amplitudes and compare every branch probability."""
+    c, rng, p = exact.Code(5), np.random.default_rng(seed), 0.08
+    theta = 2 * math.asin(math.sqrt(p))
+    signs = rng.integers(0, 2, len(c.x))
+    plus, minus, strings = exact.tables(c, theta, c.sign_frame(signs))
+
+    v = mx.concatenate([mx.array([1], dtype=mx.complex64), mx.zeros((1 << c.n) - 1, dtype=mx.complex64)])
+    idx = mx.arange(1 << c.n, dtype=mx.uint32)
+    for q, s in zip(c.x, signs):
+        v = (v + (-1) ** int(s) * v[idx ^ sum(1 << i for i in q)]) / math.sqrt(2)
+        mx.eval(v)
+    assert abs(_norm2(v) - 1) < 1e-4
+
+    u, total = np.full(2, math.sqrt(0.5), dtype=complex), 0
+    weight = (np.abs(plus) ** 2 + np.abs(minus) ** 2).astype(np.float64)
+    for _ in range(3):
+        k = int(rng.choice(len(weight), p=weight / weight.sum()))
+        for q in range(c.n):
+            v = _apply_1q(v, _rotation("rx", theta), q)
+        mx.eval(v)
+        total ^= int(strings[k])
+        for q in c.z:
+            odd = _odd(c.n, q)
+            v = v * (odd if (total & sum(1 << i for i in q)).bit_count() % 2 else 1 - odd)
+            mx.eval(v)
+        u = u * np.array([plus[k], minus[k]])
+        want, got = (np.abs(u) ** 2).sum(), _norm2(v)
+        assert got == pytest.approx(want, rel=1e-3)
+        v, u = v / math.sqrt(got), u / math.sqrt(want)
+
+    one = abs(u[0] - u[1]) ** 2 / 2
+    if (total & sum(1 << i for i in c.logical_z)).bit_count() % 2:
+        one = 1 - one
+    assert _norm2(v * _odd(c.n, c.logical_z)) == pytest.approx(one, abs=1e-4)
