@@ -37,7 +37,7 @@ This effect is known. FeynixQ is a small, open way to see it and run it yourself
 
 ## Run it
 
-Needs a Mac with Apple silicon and Python 3.11 or newer.
+Made for a Mac with Apple silicon, with Python 3.11 or newer. It also runs on Linux without a GPU, but much more slowly: install with `pip install "mlx[cpu]" -e ".[dev]"` instead. The automatic tests run that way.
 
 ```
 git clone https://github.com/ArunSiddardha/feynixq.git
@@ -47,7 +47,7 @@ python3 -m venv .venv
 .venv/bin/python examples/quickstart.py
 ```
 
-The example takes a few seconds and prints:
+The example takes a few seconds on an M3 Ultra and prints:
 
 ```
 Three entangled qubits, 1000 measurements: {'000': 507, '111': 493}
