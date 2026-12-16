@@ -1,7 +1,8 @@
 [project]
 name = "feynixq"
 version = "0.0.1"
-description = "State-vector simulation of qubits on Apple GPUs. Early work in progress."
+description = "Qubit simulator for Apple GPUs, with surface code demos. Early work in progress."
+license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
 dependencies = ["mlx", "numpy>=2", "stim", "pymatching"]
 

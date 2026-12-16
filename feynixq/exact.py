@@ -1,7 +1,7 @@
 """Exact sampling of repeated (coherent) X errors in larger surface codes.
 
-A distance-d code has d*d data qubits, so a plain state vector stops being possible
-near d = 5. This error model has enough structure to avoid it:
+A distance-d code has d*d data qubits, so a plain state vector is slow at d = 5 and
+impossible at d = 7. This error model has enough structure to avoid it:
 
 1. RX errors only create X strings. The X checks turn strings that differ by an X check
    into the same state up to a sign, and the Z checks pick out one syndrome. What is
