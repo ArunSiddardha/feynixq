@@ -1,6 +1,8 @@
 # FeynixQ
 
-A GPU simulator for qubits. In development.
+A simulator for qubits that runs on Apple GPUs, with a small error-correcting code you can run yourself. In development.
+
+[![tests](https://github.com/ArunSiddardha/feynixq/actions/workflows/tests.yml/badge.svg)](https://github.com/ArunSiddardha/feynixq/actions/workflows/tests.yml)
 
 ![Error correction stops a repeated small error from building up](results/repeated_error.png)
 
@@ -35,15 +37,41 @@ This effect is known. FeynixQ is a small, open way to see it and run it yourself
 
 ## Run it
 
-Needs a Mac with Apple silicon.
+Needs a Mac with Apple silicon and Python 3.11 or newer.
 
 ```
-python -m venv .venv
+git clone https://github.com/ArunSiddardha/feynixq.git
+cd feynixq
+python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
+.venv/bin/python examples/quickstart.py
+```
+
+The example takes a few seconds and prints:
+
+```
+Three entangled qubits, 1000 measurements: {'000': 507, '111': 493}
+Surface code, 16 rounds, random flips: 5.8% wrong
+Surface code, 16 rounds, same error every round: 6.2% wrong
+```
+
+To run the tests and redraw the chart:
+
+```
 .venv/bin/python -m pytest
 .venv/bin/python bench/compare_noise.py   # about 5 minutes on an M3 Ultra
 .venv/bin/python bench/plot_noise.py
 ```
+
+## What is where
+
+| File | What it does |
+|---|---|
+| `feynixq/sim.py` | State-vector simulator: gates, rotations, measurement |
+| `feynixq/surface.py` | The surface code, both kinds of error, and decoding |
+| `examples/quickstart.py` | The example above |
+| `bench/` | Scripts that make the numbers and the chart |
+| `tests/` | Checks against Qiskit, Stim and the 17-qubit circuit |
 
 ## Next
 
