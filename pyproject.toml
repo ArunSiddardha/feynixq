@@ -3,7 +3,17 @@ name = "feynixq"
 version = "0.0.1"
 description = "State-vector simulation of qubits on Apple GPUs. Early work in progress."
 requires-python = ">=3.11"
-dependencies = ["mlx", "numpy"]
+dependencies = ["mlx", "numpy>=2", "stim", "pymatching"]
+
+[project.optional-dependencies]
+dev = ["pytest", "qiskit", "matplotlib"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["feynixq"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

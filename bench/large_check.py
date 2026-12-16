@@ -1,6 +1,7 @@
 """Compare with Qiskit at 20 qubits, then run 24 and 26 qubits and check the norm."""
-import sys, time
-sys.path[:0] = ["/Users/arun/quantum-labs/feynixq", "/Users/arun/quantum-labs/feynixq/tests"]
+import pathlib, sys, time
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 import mlx.core as mx, numpy as np
 from qiskit.quantum_info import Statevector
 from feynixq import simulate, probabilities

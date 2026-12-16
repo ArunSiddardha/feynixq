@@ -1,0 +1,124 @@
+{
+ "shots": 200000,
+ "by_rounds": [
+  {
+   "rounds": 1,
+   "p": 0.01,
+   "pauli": 373,
+   "coherent": 375,
+   "bare_pauli": 0.010000000000000009,
+   "bare_coherent": 0.010000000707805157,
+   "stim": 328
+  },
+  {
+   "rounds": 2,
+   "p": 0.01,
+   "pauli": 1219,
+   "coherent": 1151,
+   "bare_pauli": 0.01980000000000004,
+   "bare_coherent": 0.03959999978542328,
+   "stim": 1121
+  },
+  {
+   "rounds": 4,
+   "p": 0.01,
+   "pauli": 2841,
+   "coherent": 2880,
+   "bare_pauli": 0.03881592000000006,
+   "bare_coherent": 0.15212737023830414,
+   "stim": 2814
+  },
+  {
+   "rounds": 8,
+   "p": 0.01,
+   "pauli": 5848,
+   "coherent": 6039,
+   "bare_pauli": 0.07461848870910726,
+   "bare_coherent": 0.5159385204315186,
+   "stim": 6015
+  },
+  {
+   "rounds": 12,
+   "p": 0.01,
+   "pauli": 8987,
+   "coherent": 9417,
+   "bare_pauli": 0.10764163813260008,
+   "bare_coherent": 0.8700509071350098,
+   "stim": 9079
+  },
+  {
+   "rounds": 16,
+   "p": 0.01,
+   "pauli": 11965,
+   "coherent": 12559,
+   "bare_pauli": 0.1381011397037522,
+   "bare_coherent": 0.9989837408065796,
+   "stim": 11850
+  },
+  {
+   "rounds": 24,
+   "p": 0.01,
+   "pauli": 17652,
+   "coherent": 18951,
+   "bare_pauli": 0.19210983174546087,
+   "bare_coherent": 0.45224905014038086,
+   "stim": 17648
+  }
+ ],
+ "by_p": [
+  {
+   "rounds": 8,
+   "p": 0.002,
+   "pauli": 266,
+   "coherent": 296,
+   "bare_pauli": 0.015777783068614715,
+   "bare_coherent": 0.12270934879779816,
+   "stim": 278
+  },
+  {
+   "rounds": 8,
+   "p": 0.005,
+   "pauli": 1625,
+   "coherent": 1510,
+   "bare_pauli": 0.03862765278603997,
+   "bare_coherent": 0.2877178192138672,
+   "stim": 1602
+  },
+  {
+   "rounds": 8,
+   "p": 0.01,
+   "pauli": 6139,
+   "coherent": 6124,
+   "bare_pauli": 0.07461848870910726,
+   "bare_coherent": 0.5159385204315186,
+   "stim": 5966
+  },
+  {
+   "rounds": 8,
+   "p": 0.02,
+   "pauli": 20404,
+   "coherent": 20522,
+   "bare_pauli": 0.1393052105080833,
+   "bare_coherent": 0.8219391107559204,
+   "stim": 20361
+  },
+  {
+   "rounds": 8,
+   "p": 0.04,
+   "pauli": 54466,
+   "coherent": 53023,
+   "bare_pauli": 0.24339056343121912,
+   "bare_coherent": 0.9983951449394226,
+   "stim": 54217
+  },
+  {
+   "rounds": 8,
+   "p": 0.08,
+   "pauli": 92118,
+   "coherent": 88354,
+   "bare_pauli": 0.37606205444587526,
+   "bare_coherent": 0.5619819164276123,
+   "stim": 92485
+  }
+ ]
+}
