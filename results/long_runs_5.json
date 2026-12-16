@@ -1,0 +1,36 @@
+{
+ "distance": 5,
+ "p": 0.01,
+ "shots": 1000000,
+ "patterns": 2000,
+ "rows": [
+  {
+   "rounds": 8,
+   "repeated": 0.007834,
+   "repeated_err": 0.00010541241809646751,
+   "random": 0.007989,
+   "random_err": 4.451172845161149e-05
+  },
+  {
+   "rounds": 16,
+   "repeated": 0.016694,
+   "repeated_err": 0.00017301488107829705,
+   "random": 0.01684125,
+   "random_err": 6.433821239830475e-05
+  },
+  {
+   "rounds": 24,
+   "repeated": 0.025139,
+   "repeated_err": 0.00024143629644819627,
+   "random": 0.025487,
+   "random_err": 7.87994492858294e-05
+  },
+  {
+   "rounds": 48,
+   "repeated": 0.049532,
+   "repeated_err": 0.00039567507804218833,
+   "random": 0.0502455,
+   "random_err": 0.00010922555759728352
+  }
+ ]
+}
